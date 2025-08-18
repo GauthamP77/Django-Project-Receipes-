@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Café Ordering & Kitchen Management System</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* General Reset & Font */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fffaf3;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #8b4513, #703105ff);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #734e03ff;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #694806ff;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background-image: url('https://imgs.search.brave.com/Tyq9OkfScOo-oaoQVYelUyJwv5Zdc7NW9NgyhTHDaeQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNDkv/OTAxLzc2OS9zbWFs/bC9ibHVycmVkLWFi/c3RyYWN0LWNvZmZl/ZS1zaG9wLWJhY2tn/cm91bmQtYXRtb3Nw/aGVyaWMtY296eS1j/YWZlLWludGVyaW9y/LXNob3QtcGhvdG8u/anBn');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px;
+            text-align: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        .hero-content {
+            position: relative;
+            color: #fff;
+            max-width: 700px;
+            margin: auto;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .hero-content h2 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .hero-content p {
+            font-size: 1.2em;
+            margin-bottom: 25px;
+        }
+        .hero-content button {
+            background: linear-gradient(90deg, #ff8c42, #ffbb33);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+        }
+        .hero-content button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(255,140,66,0.5);
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: center;
+            padding: 60px 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #fffdf8;
+        }
+        .feature-box {
+            background: white;
+            padding: 25px;
+            width: 300px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-box h3 {
+            color: #8b4513;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #8b4513;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Smart Café</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="/menu/">Menu</a>
+            <a href="/orders/">Orders</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Smart Café Ordering & Kitchen Management</h2>
+            <p>Streamline your café’s order taking, kitchen workflow, and customer service.</p>
+            <button>Get Started</button>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="feature-box">
+            <h3>Easy Ordering</h3>
+            <p>Allow customers to browse the menu, customize dishes, and place orders in seconds.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Kitchen Management</h3>
+            <p>Real-time kitchen order tracking with intuitive interfaces for chefs and staff.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Analytics & Reporting</h3>
+            <p>Track sales, monitor performance, and make data-driven decisions for your café.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Smart Café Management System | Designed for efficiency
+    </footer>
+
+</body>
+</html>

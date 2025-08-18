@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Management - Smart Café</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #fffaf3; font-family: 'Poppins', Arial, sans-serif; }
+        header { background: linear-gradient(90deg, #8b4513, #d2691e); color: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 1.5em; font-weight: 700; margin: 0; }
+        nav a { color: #fff; margin-left: 20px; text-decoration: none; font-weight: 600; }
+        nav a:hover { text-decoration: underline; }
+        .kitchen-header { margin: 40px 0 25px 0; text-align: center; color: #8b4513; font-size: 2em; font-weight: 700; }
+        .table { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 12px; }
+        .table th { background: #ff8c42; color: #fff; }
+        .btn-status { min-width: 120px; }
+        .status-pending { background: #ffe070; color: #856404; border: none; }
+        .status-done { background: #42c77f; color: #fff; border: none; }
+        footer { background: #8b4513; color: #fff; text-align: center; padding: 15px; margin-top: 32px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Smart Café Kitchen</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/menu/">Menu</a>
+            <a href="/orders/">Orders</a>
+            <a href="/kitchen/">Kitchen</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="kitchen-header">Kitchen Orders Panel</div>
+        <div class="table-responsive">
+            <table class="table align-middle table-bordered table-hover text-center">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Dish</th>
+                        <th>Quantity</th>
+                        <th>Time Added</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ order.dish.dish_name }}</td>
+                        <td>{{ order.quantity }}</td>
+                        <td>{{ order.created_at|date:"H:i:s d/m/Y" }}</td>
+                        <td>
+                            {% if order.status == 'Pending' %}
+                                <span class="btn btn-sm status-pending btn-status">Pending</span>
+                            {% else %}
+                                <span class="btn btn-sm status-done btn-status">Done</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if order.status == 'Pending' %}
+                                <form method="post" action="{% url 'kitchen_order_done' order.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-success btn-sm">Mark as Done</button>
+                                </form>
+                            {% else %}
+                                <span class="btn btn-outline-secondary btn-sm" disabled>Completed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No orders for kitchen right now.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <footer>
+        &copy; 2025 Smart Café Management System | Kitchen Panel
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
