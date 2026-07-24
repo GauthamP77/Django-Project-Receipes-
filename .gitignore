@@ -1,0 +1,40 @@
+# Python ignores
+__pycache__/
+*.py[cod]
+*.$py.class
+*.pyo
+*.pyd
+*.pyc
+.Python
+env/
+venv/
+ENV/
+
+# SQLite database files
+*.sqlite3
+*.sqlite
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+
+# Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Archives
+*.zip
+
+# Environment files
+.env
+.env.*
+
+# Ignore generated files in travelproj
+travelproj/__pycache__/
+travelproj/**/*.pyc
+travelproj/db.sqlite3
